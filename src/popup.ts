@@ -1,37 +1,70 @@
 import type { Scheme, SchemeRequest, SchemeResponse } from "./messages.js";
 
-const buttons = document.querySelectorAll<HTMLButtonElement>("[data-scheme]");
+const inputs = document.querySelectorAll<HTMLInputElement>('[name="scheme"]');
 const status = document.querySelector<HTMLParagraphElement>("#status")!;
 
-const successText: Record<Scheme, string> = {
-  light: "Emulating light.",
-  dark: "Emulating dark.",
-  system: "Following the system setting.",
+const modeText: Record<Scheme, string> = {
+  light: "Emulating light on this tab.",
+  dark: "Emulating dark on this tab.",
+  system: "Following your system setting.",
 };
 
-async function apply(scheme: Scheme): Promise<void> {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab?.id === undefined) throw new Error("No active tab found.");
+let tabId: number | undefined;
+let latestRequest = 0;
 
-  const request: SchemeRequest = { tabId: tab.id, scheme };
-  const response: SchemeResponse = await chrome.runtime.sendMessage(request);
-  if (!response.ok) throw new Error(response.error);
+function select(mode: Scheme | null): void {
+  for (const input of inputs) input.checked = input.value === mode;
 }
 
-for (const button of buttons) {
-  button.addEventListener("click", async () => {
-    const scheme = button.dataset.scheme as Scheme;
-    buttons.forEach((b) => (b.disabled = true));
-    status.textContent = "";
+function showStatus(text: string, isError = false): void {
+  status.textContent = text;
+  status.title = text; // Long messages are clipped to two lines.
+  status.classList.toggle("error", isError);
+}
 
-    try {
-      await apply(scheme);
-      status.textContent = successText[scheme];
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      status.textContent = `Error: ${message}`;
-    } finally {
-      buttons.forEach((b) => (b.disabled = false));
+/** Applies a scheme, or only reads the current one, and shows the outcome. */
+async function request(scheme?: Scheme): Promise<void> {
+  const id = ++latestRequest;
+
+  try {
+    if (tabId === undefined) {
+      const [tab] = await chrome.tabs.query({
+        active: true,
+        currentWindow: true,
+      });
+      if (tab?.id === undefined) throw new Error("No active tab found.");
+      tabId = tab.id;
     }
-  });
+
+    const message: SchemeRequest = { tabId, scheme };
+    const { mode, error }: SchemeResponse =
+      await chrome.runtime.sendMessage(message);
+    if (id !== latestRequest) return; // A newer request will report instead.
+
+    select(mode);
+    if (error !== undefined) {
+      const prefix = scheme ? "Error" : "Can't read this tab";
+      showStatus(`${prefix}: ${error}`, true);
+    } else if (mode !== null) {
+      showStatus(modeText[mode]);
+    }
+  } catch (error) {
+    if (id !== latestRequest) return;
+    select(null);
+    const message = error instanceof Error ? error.message : String(error);
+    showStatus(`Error: ${message}`, true);
+  }
 }
+
+// "click" also fires for arrow-key selection, and unlike "change" it lets the
+// already selected card be applied again.
+for (const input of inputs) {
+  input.addEventListener("click", () => void request(input.value as Scheme));
+}
+
+// Debugging can end while the popup is open, e.g. on a restricted navigation.
+chrome.debugger.onDetach.addListener((source) => {
+  if (source.tabId === tabId) void request();
+});
+
+void request();

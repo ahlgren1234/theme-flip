@@ -8,7 +8,9 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('public','dist',{recursive:true})\" && tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test test/emulation.test.mjs",
+    "test:browser": "pnpm build && node test/browser.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

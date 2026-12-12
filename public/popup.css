@@ -1,32 +1,188 @@
 :root {
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
+  --background: #ffffff;
+  --card: #f7f7f9;
+  --card-hover: #efeff3;
+  --border: #e2e3e9;
+  --text: #17181c;
+  --muted: #5f616b;
+  --accent: #4f46e5;
+  --accent-soft: #eeedfd;
+  --error: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1b1c20;
+    --card: #232429;
+    --card-hover: #2a2c32;
+    --border: #363840;
+    --text: #ececf1;
+    --muted: #a2a5b0;
+    --accent: #9a9cff;
+    --accent-soft: #2d2d4a;
+    --error: #ff9d94;
+  }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  width: 240px;
+  width: 300px;
   margin: 0;
-  padding: 12px;
+  padding: 14px;
+  background: var(--background);
+  color: var(--text);
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.logo .fill {
+  fill: currentColor;
 }
 
 h1 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
-.buttons {
+header p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.card {
+  position: relative;
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 72px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
 }
 
-button {
-  flex: 1;
-  padding: 6px 0;
+.card:hover {
+  background: var(--card-hover);
+  color: var(--text);
+}
+
+/* The radio covers the card: invisible, but clickable and focusable. */
+.card input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
+.card svg {
+  width: 21px;
+  height: 21px;
+}
+
+.card:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.card:has(input:checked) svg {
+  color: var(--accent);
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Two lines are always reserved, so messages never move the layout. */
 #status {
-  margin: 8px 0 0;
-  font-size: 12px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 30px;
+  margin: 10px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 15px;
   overflow-wrap: anywhere;
+}
+
+#status.error {
+  color: var(--error);
+}
+
+@media (forced-colors: active) {
+  .card:has(input:checked) {
+    border: 3px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }

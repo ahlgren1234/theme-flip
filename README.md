@@ -15,6 +15,29 @@ pnpm typecheck
 pnpm build
 ```
 
+## Test
+
+```sh
+pnpm test          # unit tests with a fake chrome.debugger
+pnpm test:browser  # the built extension in headless Chrome
+```
+
+`test:browser` runs `google-chrome-stable`; set `CHROME` to use another binary.
+Set `SCREENSHOTS` to an existing folder to save light and dark popup images.
+
+## How the popup knows the active mode
+
+Nothing is stored. On open, the popup asks Chrome about the active tab:
+
+- Theme Flip has no debugger session on the tab: **System**.
+- It has a session: **Light** or **Dark**, read from what the page currently
+  matches. The read runs in an isolated world, so page scripts cannot fake it.
+- Chrome refuses access, or the page does not answer within a second: nothing is
+  selected and the popup says why.
+
+`chrome.debugger.getTargets()` is not used: its `attached` flag is also true for
+other debugger clients, and it says nothing about emulation.
+
 ## Load the extension
 
 1. Open `chrome://extensions`.
@@ -44,8 +67,10 @@ Open <http://127.0.0.1:8000/> and open the Theme Flip popup from the toolbar.
 | 7 | Click **Dark**, then **Cancel** on the banner | Page follows the OS setting |
 | 8 | Click **Dark** again | Works again after the cancel |
 | 9 | Open DevTools, then use the buttons | Buttons work, or the popup shows an error |
-| 10 | Open `chrome://version` and click **Dark** | Popup shows an error |
+| 10 | Open `chrome://version` and open the popup | Nothing selected; an error is shown |
 | 11 | Apply **Dark** in two tabs, click **System** in one | The other tab stays dark |
+| 12 | After each of steps 1, 5 and 7, reopen the popup | The selected card matches the tab |
+| 13 | Use **Tab**, arrow keys and **Space** in the popup | Focus is visible; the arrows select and apply |
 
 To check against the OS setting, run steps 1 to 5 with the OS in light mode and
 again in dark mode.
@@ -60,6 +85,11 @@ that an open inspector keeps the worker alive, so close it for step 3.
 - Restricted pages such as `chrome://` and the Chrome Web Store cannot be
   emulated.
 - `file://` pages need **Allow access to file URLs** enabled for the extension.
-- The popup does not show which mode is active.
+- **System** means Theme Flip is not overriding the tab. An emulation set in
+  DevTools is not detected while Theme Flip is not attached.
+- While Theme Flip is emulating, the popup shows what the page matches, even if
+  another tool changed it.
+- A page that is busy or showing a dialog may leave nothing selected.
+- Arrow keys apply each card they move to, as with any radio group.
 - Cross-origin iframes that run in their own process may keep the system value.
 - Chrome only; other browsers are untested.

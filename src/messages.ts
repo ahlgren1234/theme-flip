@@ -1,8 +1,13 @@
 export type Scheme = "light" | "dark" | "system";
 
+/** Applies `scheme` to the tab, or only reads the current mode without it. */
 export interface SchemeRequest {
   tabId: number;
-  scheme: Scheme;
+  scheme?: Scheme;
 }
 
-export type SchemeResponse = { ok: true } | { ok: false; error: string };
+export interface SchemeResponse {
+  /** The tab's mode after the request, or null if it could not be determined. */
+  mode: Scheme | null;
+  error?: string;
+}

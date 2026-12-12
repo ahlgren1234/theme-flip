@@ -8,6 +8,8 @@ active tab through `chrome.debugger`. See README.md for build and testing.
 - `pnpm install`
 - `pnpm typecheck`
 - `pnpm build` (output in `dist/`)
+- `pnpm test` (unit tests)
+- `pnpm test:browser` (headless Chrome; needs Chrome installed)
 
 ## Rules
 
