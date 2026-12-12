@@ -5,6 +5,8 @@ Switch themes. Skip DevTools.
 A Chrome extension for web developers that emulates the `prefers-color-scheme`
 media feature on the active tab.
 
+Current version: 1.0.0 ([changelog](CHANGELOG.md)).
+
 ## Features
 
 - Switch the active tab between **Light**, **Dark** and **System** from the
