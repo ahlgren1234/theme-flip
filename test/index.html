@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme Flip test page</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+        background: #fff;
+        color: #111;
+      }
+
+      #css-result::after {
+        content: "light / no match";
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111;
+          color: #eee;
+        }
+
+        #css-result::after {
+          content: "dark";
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>prefers-color-scheme test</h1>
+    <p>CSS media query: <strong id="css-result"></strong></p>
+    <p>JavaScript matchMedia(): <strong id="js-result"></strong></p>
+    <p>Change events received: <strong id="changes">0</strong></p>
+
+    <script>
+      const dark = window.matchMedia("(prefers-color-scheme: dark)");
+      const result = document.getElementById("js-result");
+      const changes = document.getElementById("changes");
+      let count = 0;
+
+      function render() {
+        result.textContent = dark.matches ? "dark" : "light / no match";
+      }
+
+      dark.addEventListener("change", () => {
+        changes.textContent = String(++count);
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

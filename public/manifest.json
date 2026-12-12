@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Theme Flip",
+  "version": "0.0.1",
+  "description": "Switch themes. Skip DevTools.",
+  "minimum_chrome_version": "118",
+  "permissions": ["debugger"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Theme Flip",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,2 +1,65 @@
-# theme-flip
-Switch themes. Skip DevTools. A browser extension for testing light and dark color schemes.
+# Theme Flip
+
+Switch themes. Skip DevTools.
+
+A Chrome extension for web developers that emulates the `prefers-color-scheme`
+media feature on the active tab. This is a proof of concept.
+
+## Build
+
+Requires Node.js, pnpm and Chrome 118 or later.
+
+```sh
+pnpm install
+pnpm typecheck
+pnpm build
+```
+
+## Load the extension
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the `dist/` folder.
+
+After rebuilding, press the reload icon on the extension card.
+
+## Manual testing
+
+Serve the test page:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory test
+```
+
+Open <http://127.0.0.1:8000/> and open the Theme Flip popup from the toolbar.
+
+| Step | Action | Expected |
+| --- | --- | --- |
+| 1 | Click **Dark** | Dark page; CSS and `matchMedia()` both say `dark`; a debugging banner appears |
+| 2 | Click **Light** | Light page; both say `light / no match`; change counter goes up |
+| 3 | Click **Dark**, close the popup, wait a minute | Page stays dark |
+| 4 | Reload the page | Page stays dark |
+| 5 | Click **System** | Page follows the OS setting; banner goes away |
+| 6 | Click **System** again | No error |
+| 7 | Click **Dark**, then **Cancel** on the banner | Page follows the OS setting |
+| 8 | Click **Dark** again | Works again after the cancel |
+| 9 | Open DevTools, then use the buttons | Buttons work, or the popup shows an error |
+| 10 | Open `chrome://version` and click **Dark** | Popup shows an error |
+| 11 | Apply **Dark** in two tabs, click **System** in one | The other tab stays dark |
+
+To check against the OS setting, run steps 1 to 5 with the OS in light mode and
+again in dark mode.
+
+To see service worker logs, click **service worker** on the extension card. Note
+that an open inspector keeps the worker alive, so close it for step 3.
+
+## Known limitations
+
+- Chrome shows a "started debugging this browser" banner while emulating.
+  Cancelling it ends emulation on every tab.
+- Restricted pages such as `chrome://` and the Chrome Web Store cannot be
+  emulated.
+- `file://` pages need **Allow access to file URLs** enabled for the extension.
+- The popup does not show which mode is active.
+- Cross-origin iframes that run in their own process may keep the system value.
+- Chrome only; other browsers are untested.
