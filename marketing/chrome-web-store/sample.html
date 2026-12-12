@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Fixture page for the store screenshots. It only reacts to
+     prefers-color-scheme; the extension is what switches it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Components — sample project</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --soft: #f7f7f9;
+        --border: #e2e3e9;
+        --text: #17181c;
+        --muted: #5f616b;
+        --accent: #0f766e;
+        --on-accent: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15171c;
+          --soft: #1f2229;
+          --border: #343843;
+          --text: #eceef2;
+          --muted: #9ea3af;
+          --accent: #5eead4;
+          --on-accent: #10201e;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.55 "Liberation Sans", system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        gap: 28px;
+        padding: 16px 32px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+      }
+      header b {
+        margin-right: 12px;
+        color: var(--text);
+      }
+      main {
+        padding: 28px 32px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 20px;
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      button {
+        padding: 9px 18px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--soft);
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+      }
+      button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 210px);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .card {
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--soft);
+      }
+      .card span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      pre {
+        width: 402px;
+        margin: 0;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--soft);
+        font: 13px/1.6 "JetBrainsMono Nerd Font", ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>Sample project</b><span>Components</span><span>Tokens</span><span>Changelog</span></header>
+    <main>
+      <h1>Buttons and cards</h1>
+      <p>Styles follow the preferred color scheme.</p>
+      <div class="row">
+        <button class="primary">Save changes</button>
+        <button>Cancel</button>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Surface</b><span>Background and border tokens</span></div>
+        <div class="card"><b>Text</b><span>Primary and muted colors</span></div>
+      </div>
+      <pre>@media (prefers-color-scheme: dark) {
+  :root { --bg: #15171c; }
+}</pre>
+    </main>
+  </body>
+</html>
