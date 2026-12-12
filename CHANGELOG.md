@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-12
+
+### Changed
+
+- The 128×128 extension icon has transparent padding around the logo, as the
+  Chrome Web Store asks. Toolbar icons and the popup are unchanged.
+
 ## 1.0.0 - 2026-12-12
 
 First release.

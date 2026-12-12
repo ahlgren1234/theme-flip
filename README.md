@@ -5,7 +5,7 @@ Switch themes. Skip DevTools.
 A Chrome extension for web developers that emulates the `prefers-color-scheme`
 media feature on the active tab.
 
-Current version: 1.0.0 ([changelog](CHANGELOG.md)).
+Current version: 1.0.1 ([changelog](CHANGELOG.md)).
 
 ## Features
 
@@ -131,6 +131,10 @@ other debugger clients, and it says nothing about emulation.
 The sources are the SVG files in `public/icons/`. The PNG files are committed, so
 building needs nothing extra. After editing an SVG, run `pnpm icons`, which
 needs `rsvg-convert` (librsvg).
+
+`system-128.png` is the exception: it is the padded
+[Chrome Web Store icon](marketing/chrome-web-store/README.md), copied by
+`pnpm icons`. After editing the logo, regenerate the store graphics first.
 
 ### Manual testing
 
