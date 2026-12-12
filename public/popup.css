@@ -7,8 +7,8 @@
   --border: #e2e3e9;
   --text: #17181c;
   --muted: #5f616b;
-  --accent: #4f46e5;
-  --accent-soft: #eeedfd;
+  --accent: #6d28d9;
+  --accent-soft: #f1ecfe;
   --error: #b42318;
 }
 
@@ -20,8 +20,8 @@
     --border: #363840;
     --text: #ececf1;
     --muted: #a2a5b0;
-    --accent: #9a9cff;
-    --accent-soft: #2d2d4a;
+    --accent: #a78bfa;
+    --accent-soft: #30264b;
     --error: #ff9d94;
   }
 }

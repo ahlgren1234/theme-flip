@@ -3,19 +3,88 @@
 Switch themes. Skip DevTools.
 
 A Chrome extension for web developers that emulates the `prefers-color-scheme`
-media feature on the active tab. This is a proof of concept.
+media feature on the active tab.
 
-## Build
+## Features
 
-Requires Node.js, pnpm and Chrome 118 or later.
+- Switch the active tab between **Light**, **Dark** and **System** from the
+  toolbar popup, without opening DevTools or changing your OS setting.
+- CSS media queries and `matchMedia()` both follow, including `change` events.
+- Each tab has its own mode, which survives reloads.
+- The toolbar icon shows the active tab's mode: a sun for Light, a moon for
+  Dark, and the combined logo for System.
+- Keyboard shortcut to cycle through the modes.
+
+## Installation
+
+Theme Flip is not in the Chrome Web Store. Build it from source, which needs
+Node.js, pnpm and Chrome 118 or later:
+
+```sh
+pnpm install
+pnpm build
+```
+
+Then load it:
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the `dist/` folder.
+
+## Keyboard shortcut
+
+**Alt+Shift+L** (**Option+Shift+L** on macOS) cycles the active tab through
+**System → Light → Dark → System**. Change it at
+`chrome://extensions/shortcuts`. Chrome leaves it unassigned if another
+extension already uses those keys.
+
+## Permissions and the debugging banner
+
+Theme Flip requests one permission, `debugger`. Chrome has no other extension
+API that can emulate a media feature, so Theme Flip uses the same DevTools
+protocol that DevTools itself uses.
+
+**While a tab is emulating, Chrome shows a banner saying that Theme Flip
+"started debugging this browser".** This is expected, and an extension cannot
+hide it. Choosing **System** on every emulated tab removes it. Pressing
+**Cancel** on the banner ends emulation on all tabs.
+
+The permission is powerful: Chrome describes it as access to the page debugger
+backend and the ability to read and change all your data on all websites.
+Theme Flip uses it only to:
+
+- attach to a tab when you choose Light or Dark for it, and detach on System;
+- set the emulated color scheme (`Emulation.setEmulatedMedia`);
+- read the scheme the page matches, by evaluating one fixed `matchMedia()`
+  expression in an isolated world (`Page.getFrameTree`,
+  `Page.createIsolatedWorld`, `Runtime.evaluate`).
+
+To show the right toolbar icon, it also tries that read when you switch tabs or
+a tab loads. This does not attach to the tab, and Chrome rejects it unless Theme
+Flip is already attached.
+
+## Privacy
+
+- Theme Flip collects no data, has no analytics or backend, and makes no network
+  requests.
+- It stores nothing.
+- It reads nothing from a page except whether it matches the dark color scheme.
+- Errors and debugger detachments are logged to the local extension console only.
+
+The popup footer links to the author's website and GitHub. They open only when
+you click them.
+
+## Development
 
 ```sh
 pnpm install
 pnpm typecheck
-pnpm build
+pnpm build         # output in dist/
 ```
 
-## Test
+After rebuilding, press the reload icon on the extension card.
+
+### Tests
 
 ```sh
 pnpm test          # unit tests with a fake chrome.debugger
@@ -24,8 +93,9 @@ pnpm test:browser  # the built extension in headless Chrome
 
 `test:browser` runs `google-chrome-stable`; set `CHROME` to use another binary.
 Set `SCREENSHOTS` to an existing folder to save light and dark popup images.
+GitHub Actions runs all of these on pull requests and on `main`.
 
-## How the popup knows the active mode
+### How the popup knows the active mode
 
 Nothing is stored. On open, the popup asks Chrome about the active tab:
 
@@ -38,31 +108,13 @@ Nothing is stored. On open, the popup asks Chrome about the active tab:
 `chrome.debugger.getTargets()` is not used: its `attached` flag is also true for
 other debugger clients, and it says nothing about emulation.
 
-## Load the extension
-
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the `dist/` folder.
-
-After rebuilding, press the reload icon on the extension card.
-
-## Keyboard shortcut
-
-**Alt+Shift+L** (**Option+Shift+L** on macOS) cycles the active tab through
-**System → Light → Dark → System**. Change it at
-`chrome://extensions/shortcuts`. Chrome leaves it unassigned if another
-extension already uses those keys.
-
-The toolbar icon shows the active tab's mode: a sun for Light, a moon for Dark,
-and the combined logo for System.
-
-## Icons
+### Icons
 
 The sources are the SVG files in `public/icons/`. The PNG files are committed, so
 building needs nothing extra. After editing an SVG, run `pnpm icons`, which
 needs `rsvg-convert` (librsvg).
 
-## Manual testing
+### Manual testing
 
 Serve the test page:
 
@@ -101,8 +153,12 @@ that an open inspector keeps the worker alive, so close it for step 3.
 
 ## Known limitations
 
-- Chrome shows a "started debugging this browser" banner while emulating.
-  Cancelling it ends emulation on every tab.
+- The debugging banner cannot be hidden while emulating (see
+  [above](#permissions-and-the-debugging-banner)).
+- Emulation does not survive closing the tab, restarting Chrome or reloading the
+  extension.
+- Only `prefers-color-scheme` is emulated. A site with its own theme switch may
+  ignore it.
 - Restricted pages such as `chrome://` and the Chrome Web Store cannot be
   emulated.
 - `file://` pages need **Allow access to file URLs** enabled for the extension.
@@ -110,7 +166,8 @@ that an open inspector keeps the worker alive, so close it for step 3.
   DevTools is not detected while Theme Flip is not attached.
 - While Theme Flip is emulating, the popup shows what the page matches, even if
   another tool changed it.
-- A page that is busy or showing a dialog may leave nothing selected.
+- A page that is busy or showing a dialog may leave nothing selected, and may
+  delay a requested change until it responds.
 - Arrow keys apply each card they move to, as with any radio group.
 - The shortcut reports no errors. On a restricted page it does nothing.
 - When the mode cannot be read, the toolbar shows the System logo and the title

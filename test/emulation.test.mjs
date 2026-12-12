@@ -54,6 +54,17 @@ test("a failed emulation command leaves no session behind", async () => {
   assert.equal(api.state.attached, false);
 });
 
+test("a failed switch reports its own error and keeps the old scheme", async () => {
+  const failures = {};
+  const api = fakeDebugger({ failures });
+  await request(api, "dark");
+  failures["Emulation.setEmulatedMedia"] = new Error("Nope");
+  assert.deepEqual(await request(api, "light"), {
+    mode: "dark",
+    error: "Nope",
+  });
+});
+
 test("an inaccessible tab has no known mode", async () => {
   const error = new Error("Cannot access a chrome:// URL");
   const api = fakeDebugger({ failures: { any: error } });

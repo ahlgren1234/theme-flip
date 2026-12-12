@@ -65,7 +65,11 @@ export function createEmulator(api: DebuggerApi, timeoutMs = READ_TIMEOUT_MS) {
         { name: "prefers-color-scheme", value: scheme },
       ]);
     } catch (error) {
-      if (attachFailure) throw attachFailure.error;
+      // Attach had failed, so the session is either missing or an earlier one of
+      // ours, which keeps emulating what it did.
+      if (attachFailure) {
+        throw isNotAttached(error) ? attachFailure.error : error;
+      }
       // Do not leave a session behind that emulates nothing.
       await api.detach(target).catch(() => {});
       throw error;
