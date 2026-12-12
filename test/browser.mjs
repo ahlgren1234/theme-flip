@@ -183,6 +183,32 @@ try {
   check("arrow key selects light", await view(), light);
   check("focus is kept", await evaluate(popup, "document.activeElement.value"), "light");
 
+  const links = await evaluate(
+    popup,
+    `[...document.querySelectorAll('footer a')].map(a => [a.href, a.target, a.rel, a.ariaLabel])`,
+  );
+  check("footer links", links, [
+    [
+      "https://anyawantana.se/",
+      "_blank",
+      "noopener noreferrer",
+      "Peter Anyawantana's website (opens in a new tab)",
+    ],
+    [
+      "https://github.com/ahlgren1234/theme-flip",
+      "_blank",
+      "noopener noreferrer",
+      "Theme Flip on GitHub (opens in a new tab)",
+    ],
+  ]);
+  for (const [name, href] of [
+    ["name", "https://anyawantana.se/"],
+    ["GitHub", "https://github.com/ahlgren1234/theme-flip"],
+  ]) {
+    await press("Tab", "Tab", 9);
+    check(`Tab reaches the ${name} link`, await evaluate(popup, "document.activeElement.href"), href);
+  }
+
   if (screenshots) {
     for (const scheme of ["light", "dark"]) {
       await send(

@@ -71,6 +71,7 @@ Open <http://127.0.0.1:8000/> and open the Theme Flip popup from the toolbar.
 | 11 | Apply **Dark** in two tabs, click **System** in one | The other tab stays dark |
 | 12 | After each of steps 1, 5 and 7, reopen the popup | The selected card matches the tab |
 | 13 | Use **Tab**, arrow keys and **Space** in the popup | Focus is visible; the arrows select and apply |
+| 14 | Activate each footer link | It opens in a new tab |
 
 To check against the OS setting, run steps 1 to 5 with the OS in light mode and
 again in dark mode.

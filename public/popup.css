@@ -175,6 +175,50 @@ legend {
   color: var(--error);
 }
 
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  border-radius: 4px;
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.github {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.github svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: none;
+}
+
 @media (forced-colors: active) {
   .card:has(input:checked) {
     border: 3px solid Highlight;
