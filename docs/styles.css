@@ -1,0 +1,548 @@
+/* Colors are the popup's (public/popup.css). The site is light only. */
+:root {
+  color-scheme: only light;
+  --background: #ffffff;
+  --card: #f7f7f9;
+  --border: #e2e3e9;
+  --text: #17181c;
+  --muted: #5f616b;
+  --accent: #6d28d9;
+  --accent-soft: #f1ecfe;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+code,
+kbd,
+pre {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-footer p {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  background: #f7f4fe;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+@media (min-width: 58rem) {
+  .hero {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 4.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+h1 span {
+  display: block;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.button {
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #5b21b6;
+}
+
+.fineprint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Demo */
+
+.demo {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+figcaption {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+figcaption strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.demo fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin: 0 0 0.75rem;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--background);
+}
+
+.demo legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.demo label {
+  position: relative;
+  padding: 0.4rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The radio covers its label: invisible, but clickable and focusable. */
+.demo input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.demo label:has(:checked) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.demo label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.screen {
+  --screen: #ffffff;
+  --screen-soft: #f7f7f9;
+  --screen-border: #e2e3e9;
+  --screen-text: #17181c;
+  --screen-muted: #5f616b;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--screen);
+  color: var(--screen-text);
+}
+
+.demo:has(#demo-dark:checked) .screen {
+  --screen: #1b1c20;
+  --screen-soft: #232429;
+  --screen-border: #363840;
+  --screen-text: #ececf1;
+  --screen-muted: #a2a5b0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .demo:has(#demo-system:checked) .screen {
+    --screen: #1b1c20;
+    --screen-soft: #232429;
+    --screen-border: #363840;
+    --screen-text: #ececf1;
+    --screen-muted: #a2a5b0;
+  }
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--screen-border);
+  background: var(--screen-soft);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* The strip keeps its height, so choosing a mode never moves the page. */
+.idle {
+  color: var(--screen-muted);
+}
+
+.demo:has(#demo-system:checked) :is(.emulating, .banner button),
+.demo:not(:has(#demo-system:checked)) .idle {
+  display: none;
+}
+
+.banner button {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--screen-border);
+  border-radius: 999px;
+  background: var(--screen);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sample {
+  padding: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.sample p {
+  margin: 0 0 0.25rem;
+}
+
+.sample .sample-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+pre {
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--screen-border);
+  border-radius: 8px;
+  background: var(--screen-soft);
+  font-size: 0.75rem;
+}
+
+.readout,
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.readout {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+/* Sections */
+
+.split {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+
+.split > * {
+  min-width: 0;
+}
+
+@media (min-width: 52rem) {
+  .split {
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+}
+
+.split p,
+.split ul,
+.split ol {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+
+.split ul,
+.split ol {
+  padding-left: 1.25rem;
+}
+
+.split li {
+  margin-bottom: 0.4rem;
+}
+
+.features {
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 2.5rem;
+  margin: 0;
+}
+
+dt {
+  margin-bottom: 0.25rem;
+  font-weight: 650;
+}
+
+dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.modes,
+.modes span {
+  display: flex;
+  align-items: center;
+}
+
+.modes {
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.modes span span,
+.modes > span {
+  gap: 0.4rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2em;
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--card);
+  text-align: center;
+}
+
+.keys kbd {
+  padding: 0.35em 0.7em;
+  font-size: 1.5rem;
+}
+
+.split > div > :last-child,
+details > :last-child {
+  margin-bottom: 0;
+}
+
+.split p.download {
+  margin-block: 0 1.25rem;
+}
+
+.download .button {
+  display: inline-block;
+}
+
+summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+/* A real screenshot of the popup, at its own size. */
+.popup {
+  margin: 1.25rem 0 0;
+}
+
+.popup img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.popup figcaption {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+/* Privacy page */
+
+.prose {
+  max-width: 44rem;
+  padding-block: 2rem 4rem;
+}
+
+.prose h1 {
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 2.75rem);
+}
+
+.prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose aside {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (forced-colors: active) {
+  .demo,
+  .button {
+    border: 1px solid;
+  }
+
+  .demo label:has(:checked) {
+    border: 3px solid Highlight;
+  }
+}
