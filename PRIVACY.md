@@ -74,6 +74,11 @@ extension is using the debugger. Theme Flip cannot hide it.
 - Press **Cancel** on the debugging banner to end emulation on all tabs.
 - Close the tab, restart Chrome, or disable or remove the extension.
 
+## Chrome Web Store Limited Use
+
+The use of information received from Google APIs will adhere to the Chrome Web
+Store User Data Policy, including the Limited Use requirements.
+
 ## Changes to this policy
 
 Changes are published in this file, with a new effective date. Its history is
