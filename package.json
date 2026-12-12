@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "pnpm build && node --test test/*.test.mjs",
     "test:browser": "pnpm build && node test/browser.mjs",
-    "icons": "sh scripts/icons.sh"
+    "icons": "sh scripts/icons.sh",
+    "privacy": "node scripts/privacy.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

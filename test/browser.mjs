@@ -210,6 +210,8 @@ try {
   }
 
   if (screenshots) {
+    // No focus ring: one of these images is the website's product preview.
+    await evaluate(popup, "document.activeElement.blur()");
     for (const scheme of ["light", "dark"]) {
       await send(
         "Emulation.setEmulatedMedia",

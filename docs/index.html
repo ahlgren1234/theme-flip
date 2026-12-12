@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme Flip — Switch themes. Skip DevTools.</title>
+    <meta name="description" content="A free Chrome extension for web developers. Emulate prefers-color-scheme as Light or Dark on the active tab, without opening DevTools." />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://ahlgren1234.github.io/theme-flip/" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Theme Flip" />
+    <meta property="og:title" content="Theme Flip — Switch themes. Skip DevTools." />
+    <meta property="og:description" content="Emulate prefers-color-scheme on the active tab, without opening DevTools." />
+    <meta property="og:url" content="https://ahlgren1234.github.io/theme-flip/" />
+    <meta property="og:image" content="https://ahlgren1234.github.io/theme-flip/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Theme Flip: Switch themes. Skip DevTools." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header wrap">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="" width="34" height="34" />
+        Theme Flip
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="privacy/">Privacy</a>
+        <a href="https://github.com/ahlgren1234/theme-flip">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="hero wrap">
+        <div>
+          <h1><span>Switch themes.</span> <span class="accent">Skip DevTools.</span></h1>
+          <p class="lead">
+            Theme Flip is a Chrome extension for web developers. Set
+            <code>prefers-color-scheme</code> to Light or Dark on the active tab
+            from the toolbar, and leave your OS setting alone.
+          </p>
+          <p class="actions">
+            <a class="button" href="https://github.com/ahlgren1234/theme-flip/releases/latest">Download from GitHub</a>
+            <a href="#install">How to install</a>
+          </p>
+          <p class="fineprint">Free and open source · Chrome 118 or later · Not yet in the Chrome Web Store</p>
+        </div>
+
+        <figure class="demo">
+          <figcaption>
+            <strong>Demo</strong>
+            A simulation inside this web page, not the extension. Your browser is not changed.
+          </figcaption>
+
+          <fieldset>
+            <legend>Preview the sample page as</legend>
+            <label><input type="radio" name="demo" id="demo-light" value="light" /><span>Light</span></label>
+            <label><input type="radio" name="demo" id="demo-dark" value="dark" /><span>Dark</span></label>
+            <label><input type="radio" name="demo" id="demo-system" value="system" checked /><span>System</span></label>
+          </fieldset>
+
+          <div class="screen">
+            <div class="banner">
+              <span class="emulating">Simulated banner: “Theme Flip” started debugging this browser</span>
+              <span class="idle">Nothing emulated, so no debugging banner.</span>
+              <button type="button" id="demo-cancel" hidden>Cancel</button>
+            </div>
+            <div class="sample">
+              <p class="sample-title">Sample page</p>
+              <p>Its styles respond to the color scheme.</p>
+              <pre><code>@media (prefers-color-scheme: dark) {
+  body { background: #1b1c20; }
+}</code></pre>
+            </div>
+          </div>
+
+          <p class="readout" id="demo-readout" role="status" hidden></p>
+          <p class="hint">System follows your own setting.</p>
+        </figure>
+      </div>
+
+      <section id="features" class="wrap split" aria-labelledby="features-title">
+        <div>
+          <h2 id="features-title">Built for one job</h2>
+          <figure class="popup">
+            <img src="assets/popup.png" width="300" height="229" alt="The Theme Flip popup, with Light, Dark and System options. Light is selected and the status reads: Emulating light on this tab." />
+            <figcaption>Screenshot of the extension’s popup.</figcaption>
+          </figure>
+        </div>
+        <dl class="features">
+          <div>
+            <dt>No DevTools, no OS changes</dt>
+            <dd>Pick Light, Dark or System in the toolbar popup.</dd>
+          </div>
+          <div>
+            <dt>CSS and JavaScript follow</dt>
+            <dd>Media queries and <code>matchMedia()</code> both update, including <code>change</code> events.</dd>
+          </div>
+          <div>
+            <dt>Per tab</dt>
+            <dd>Each tab has its own mode, and it survives reloads.</dd>
+          </div>
+          <div>
+            <dt>Visible at a glance</dt>
+            <dd>
+              The toolbar icon shows the active tab’s mode.
+              <span class="modes">
+                <span><img src="assets/light.svg" alt="" width="24" height="24" />Light</span>
+                <span><img src="assets/dark.svg" alt="" width="24" height="24" />Dark</span>
+                <span><img src="assets/icon.svg" alt="" width="24" height="24" />System</span>
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="wrap split" aria-labelledby="shortcut-title">
+        <h2 id="shortcut-title">Keyboard shortcut</h2>
+        <div>
+          <p class="keys"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd></p>
+          <p>
+            <kbd>Option</kbd> <kbd>Shift</kbd> <kbd>L</kbd> on macOS. It cycles the
+            active tab through System → Light → Dark → System.
+          </p>
+          <p class="muted">
+            Change it at <code>chrome://extensions/shortcuts</code>. Chrome leaves
+            it unassigned if another extension already uses those keys.
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap split" aria-labelledby="permission-title">
+        <h2 id="permission-title">One permission, and a banner</h2>
+        <div>
+          <p>
+            Theme Flip requests <code>debugger</code>, because Chrome has no other
+            extension API that can emulate a media feature. It is a powerful
+            permission: Chrome describes it as access to the page debugger backend
+            and the ability to read and change all your data on all websites.
+            Theme Flip uses it only to set and check the color scheme.
+          </p>
+          <p>
+            While any tab is emulating, Chrome shows a banner saying that Theme
+            Flip “started debugging this browser”, and an extension cannot hide
+            it.
+          </p>
+          <ul>
+            <li>Choose System on every emulated tab, and the banner closes after a few seconds.</li>
+            <li>Press <strong>Cancel</strong> or ✕ on the banner, and emulation ends on <strong>all</strong> tabs.</li>
+          </ul>
+
+          <details>
+            <summary>Technical details and limitations</summary>
+            <p>With the permission, Theme Flip only:</p>
+            <ul>
+              <li>attaches to a tab when you choose Light or Dark, and detaches on System;</li>
+              <li>sets the emulated color scheme;</li>
+              <li>checks which color scheme the page matches.</li>
+            </ul>
+            <p>The banner also appears on tabs and windows that are not emulating.</p>
+            <p>Limitations:</p>
+            <ul>
+              <li>Only <code>prefers-color-scheme</code> is emulated. A site with its own theme switch may ignore it.</li>
+              <li><code>chrome://</code> pages and the Chrome Web Store cannot be emulated.</li>
+              <li><a href="https://github.com/ahlgren1234/theme-flip#known-limitations">All known limitations</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap split" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Private by design</h2>
+        <div>
+          <ul>
+            <li data-policy>No personal data is collected, stored, sold, shared or transmitted.</li>
+            <li data-policy>There are no analytics, tracking or advertising.</li>
+            <li data-policy>There is no backend, and the extension makes no network requests and uses no external services.</li>
+            <li data-policy>Theme Flip does not read page text, form input, passwords, cookies or browsing history.</li>
+          </ul>
+          <p><a href="privacy/">Read the privacy policy</a></p>
+        </div>
+      </section>
+
+      <section id="install" class="wrap split" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <div>
+          <p>No build tools needed.</p>
+          <p class="download">
+            <a class="button" href="https://github.com/ahlgren1234/theme-flip/releases/latest">Download from GitHub</a>
+          </p>
+          <ol>
+            <li>
+              On the release page, download <code>theme-flip-v….zip</code> (not
+              “Source code”).
+            </li>
+            <li>Extract it into a folder you will keep.</li>
+            <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+            <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
+          </ol>
+          <p class="muted">
+            Installed this way, Theme Flip does not update itself. To update,
+            replace the folder’s contents with a newer release and reload the
+            extension.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label="Project">
+          <a href="https://github.com/ahlgren1234/theme-flip">Source on GitHub</a>
+          <a href="https://github.com/ahlgren1234/theme-flip/releases">Releases</a>
+          <a href="https://github.com/ahlgren1234/theme-flip/issues">Report an issue</a>
+          <a href="https://github.com/ahlgren1234/theme-flip/blob/main/LICENSE">MIT License</a>
+          <a href="privacy/">Privacy policy</a>
+        </nav>
+        <p>
+          Made by <a href="https://anyawantana.se">Peter Anyawantana</a> ·
+          <a href="https://github.com/ahlgren1234">@ahlgren1234</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

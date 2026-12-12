@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, system-ui, sans-serif">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g transform="translate(96 96) scale(2.75)">
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.5" fill="#30264B" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M15 10a6 6 0 0 0 0 12Z" fill="#C4B5FD"/>
+  <path d="M4.5 16h2M7.5 8.5 9 10M7.5 23.5 9 22" fill="none" stroke="#C4B5FD" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M17 5a11 11 0 0 1 0 22 13.5 13.5 0 0 0 0-22Z" fill="#A78BFA"/>
+</g>
+  <text x="208" y="153" font-size="40" font-weight="650" fill="#17181c">Theme Flip</text>
+  <g font-size="100" font-weight="750" letter-spacing="-3">
+    <text x="92" y="355" fill="#17181c">Switch themes.</text>
+    <text x="92" y="470" fill="#6d28d9">Skip DevTools.</text>
+  </g>
+  <text x="96" y="558" font-size="30" fill="#5f616b">A Chrome extension for web developers</text>
+</svg>

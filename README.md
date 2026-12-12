@@ -19,19 +19,33 @@ Current version: 1.0.0 ([changelog](CHANGELOG.md)).
 
 ## Installation
 
-Theme Flip is not in the Chrome Web Store. Build it from source, which needs
-Node.js, pnpm and Chrome 118 or later:
+Theme Flip is not in the Chrome Web Store. It needs Chrome 118 or later.
+
+### From a release
+
+No build tools are needed.
+
+1. Download `theme-flip-v….zip` from the
+   [latest release](https://github.com/ahlgren1234/theme-flip/releases/latest)
+   (not "Source code").
+2. Extract it into a folder you will keep.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder.
+
+Installed this way, Theme Flip does not update itself. To update, replace the
+folder's contents with a newer release and press the reload icon on the
+extension card.
+
+### From source
+
+This needs Node.js and pnpm:
 
 ```sh
 pnpm install
 pnpm build
 ```
 
-Then load it:
-
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the `dist/` folder.
+Then load the `dist/` folder as in steps 3 and 4 above.
 
 ## Keyboard shortcut
 
@@ -154,6 +168,26 @@ again in dark mode.
 
 To see service worker logs, click **service worker** on the extension card. Note
 that an open inspector keeps the worker alive, so close it for step 3.
+
+## Website
+
+The product page in `docs/` is plain HTML, CSS and JavaScript, meant for GitHub
+Pages (`main`, `/docs`). To preview it:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+[PRIVACY.md](PRIVACY.md) is the only source of the privacy policy. After editing
+it, run `pnpm privacy` to regenerate `docs/privacy/index.html`, and check the
+summary in `docs/index.html`. `pnpm test` fails if the two are out of step.
+
+`docs/assets/popup.png` is a screenshot of the real popup. After changing the
+popup, run `SCREENSHOTS=<folder> pnpm test:browser` and copy `popup-light.png`
+from that folder over it.
+
+After editing `docs/assets/og.svg`, regenerate the social image with
+`rsvg-convert docs/assets/og.svg -o docs/assets/og.png`.
 
 ## Known limitations
 

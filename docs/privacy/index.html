@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Generated from PRIVACY.md by scripts/privacy.mjs. Do not edit. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Theme Flip</title>
+    <meta name="description" content="What the Theme Flip Chrome extension accesses, and why. It collects no personal data." />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://ahlgren1234.github.io/theme-flip/privacy/" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Theme Flip" />
+    <meta property="og:title" content="Theme Flip Privacy Policy" />
+    <meta property="og:description" content="What the Theme Flip Chrome extension accesses, and why." />
+    <meta property="og:url" content="https://ahlgren1234.github.io/theme-flip/privacy/" />
+    <meta property="og:image" content="https://ahlgren1234.github.io/theme-flip/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header wrap">
+      <a class="brand" href="../">
+        <img src="../assets/icon.svg" alt="" width="34" height="34" />
+        Theme Flip
+      </a>
+      <nav aria-label="Main">
+        <a href="../#features">Features</a>
+        <a href="../#install">Install</a>
+        <a href="./" aria-current="page">Privacy</a>
+        <a href="https://github.com/ahlgren1234/theme-flip">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <article class="prose">
+<h1>Theme Flip Privacy Policy</h1>
+<p>Effective date: December 12, 2026</p>
+<p>Theme Flip is a Chrome extension that emulates the <code>prefers-color-scheme</code> media feature on a tab. It does not collect, store, sell or transmit personal data.</p>
+<h2>What the extension accesses</h2>
+<p>Everything below is processed locally, in your browser:</p>
+<ul>
+  <li><strong>Tab IDs and loading status</strong>, to apply your choice to the right tab and keep its toolbar icon up to date.</li>
+  <li><strong>Whether a page matches the dark color scheme</strong>, to show the current mode.</li>
+  <li><strong>The page's frame tree</strong>, which Chrome returns with details such as page addresses. Theme Flip needs it to run the check above, uses only the main frame's ID and does not keep the rest.</li>
+  <li><strong>Errors and debugger detachments</strong>, which are written to the extension's local console with the tab ID. Chrome's error messages may mention a page address.</li>
+</ul>
+<p>Theme Flip does not read page text, form input, passwords, cookies or browsing history.</p>
+<h2>Why the debugger permission is required</h2>
+<p>Chrome has no other extension API that can emulate a media feature. The <code>debugger</code> permission gives access to the DevTools protocol.</p>
+<p>It is a powerful permission: Chrome describes it as access to the page debugger backend and the ability to read and change all your data on all websites. Theme Flip uses it only to:</p>
+<ul>
+  <li>attach to a tab when you choose Light or Dark, and detach when you choose System;</li>
+  <li>set the emulated color scheme;</li>
+  <li>check which color scheme the page matches.</li>
+</ul>
+<p>The check is also attempted when you switch tabs, when a tab loads and when you open the popup. It does not attach to the tab, and Chrome rejects it on tabs Theme Flip is not already attached to.</p>
+<h2>How emulation works</h2>
+<p>When you choose Light or Dark, Theme Flip asks Chrome, through the DevTools protocol, to report that value of <code>prefers-color-scheme</code> to the page. CSS media queries and <code>matchMedia()</code> then follow it. To check the result, Theme Flip evaluates one fixed <code>matchMedia()</code> expression, isolated from the page's scripts.</p>
+<p>This all happens inside your browser. Your operating system setting is not changed. The page's own code can react to the new color scheme, just as it would if you changed the setting yourself.</p>
+<h2>No collection, sharing or tracking</h2>
+<ul>
+  <li>No personal data is collected, stored, sold, shared or transmitted.</li>
+  <li>There are no analytics, tracking or advertising.</li>
+  <li>Theme Flip sets no cookies and saves nothing in browser storage.</li>
+  <li>There is no backend, and the extension makes no network requests and uses no external services.</li>
+</ul>
+<p>The popup links to the developer's website and to GitHub. They open only when you click them, and those sites have their own privacy practices.</p>
+<h2>The debugging banner</h2>
+<p>While Theme Flip is attached to a tab, Chrome shows a banner saying that Theme Flip "started debugging this browser". Its purpose is to make you aware that an extension is using the debugger. Theme Flip cannot hide it.</p>
+<h2>How to stop emulation</h2>
+<ul>
+  <li>Choose <strong>System</strong> in the popup, or cycle to it with the keyboard shortcut, on each emulated tab.</li>
+  <li>Press <strong>Cancel</strong> on the debugging banner to end emulation on all tabs.</li>
+  <li>Close the tab, restart Chrome, or disable or remove the extension.</li>
+</ul>
+<h2>Chrome Web Store Limited Use</h2>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<h2>Changes to this policy</h2>
+<p>Changes are published in this file, with a new effective date. Its history is available on GitHub.</p>
+<h2>Contact</h2>
+<p>For questions about this policy, open an issue at <a href="https://github.com/ahlgren1234/theme-flip/issues">https://github.com/ahlgren1234/theme-flip/issues</a>. Issues are public, so do not include personal or sensitive information.</p>
+
+<aside>
+  <p>
+    This page is generated from
+    <a href="https://github.com/ahlgren1234/theme-flip/blob/main/PRIVACY.md">PRIVACY.md</a>
+    (<a href="https://github.com/ahlgren1234/theme-flip/commits/main/PRIVACY.md">history</a>).
+  </p>
+  <p>
+    <strong>About this website:</strong> the policy above covers the extension.
+    This website has no analytics, sets no cookies and loads nothing from other
+    services. It is hosted on GitHub Pages, and GitHub logs visitors' IP
+    addresses.
+  </p>
+</aside>
+      </article>
+    </main>
+  </body>
+</html>
