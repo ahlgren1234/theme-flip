@@ -67,6 +67,8 @@ Flip is already attached.
 
 ## Privacy
 
+See the [Privacy Policy](PRIVACY.md).
+
 - Theme Flip collects no data, has no analytics or backend, and makes no network
   requests.
 - It stores nothing.
