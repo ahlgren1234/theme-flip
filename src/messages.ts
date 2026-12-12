@@ -11,3 +11,8 @@ export interface SchemeResponse {
   mode: Scheme | null;
   error?: string;
 }
+
+/** Sent to an open popup when a tab's mode was changed from outside it. */
+export interface ModeChanged {
+  changed: number;
+}

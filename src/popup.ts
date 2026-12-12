@@ -1,4 +1,9 @@
-import type { Scheme, SchemeRequest, SchemeResponse } from "./messages.js";
+import type {
+  ModeChanged,
+  Scheme,
+  SchemeRequest,
+  SchemeResponse,
+} from "./messages.js";
 
 const inputs = document.querySelectorAll<HTMLInputElement>('[name="scheme"]');
 const status = document.querySelector<HTMLParagraphElement>("#status")!;
@@ -65,6 +70,11 @@ for (const input of inputs) {
 // Debugging can end while the popup is open, e.g. on a restricted navigation.
 chrome.debugger.onDetach.addListener((source) => {
   if (source.tabId === tabId) void request();
+});
+
+// The keyboard shortcut can change the mode while the popup is open.
+chrome.runtime.onMessage.addListener(({ changed }: ModeChanged) => {
+  if (changed === tabId) void request();
 });
 
 void request();

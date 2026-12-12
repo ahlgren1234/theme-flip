@@ -226,12 +226,72 @@ try {
     }
   }
 
+  // Toolbar state. Chrome has no getIcon(), but the title is set with the icon.
+  const title = (tabId) =>
+    evaluate(popup, `chrome.action.getTitle({ tabId: ${tabId} })`);
+  const activate = async (target) => {
+    await send("Target.activateTarget", { targetId: target.targetId });
+    await sleep(500);
+  };
+  await openPopupFor(testTab);
+  await click("dark");
+  check("toolbar shows dark", await title(testTab), "Theme Flip: Dark");
+
+  const otherUrl = `${url}other`;
+  const other = await open(otherUrl);
+  const otherTab = await tabIdFor(otherUrl);
+  check("other tab shows system", await title(otherTab), "Theme Flip: System");
+  await activate(test);
+  check("still dark after switching tabs", await title(testTab), "Theme Flip: Dark");
+
+  await send("Page.reload", {}, test.sessionId);
+  await sleep(1000);
+  check("toolbar dark after reload", await title(testTab), "Theme Flip: Dark");
+  await send("Page.navigate", { url: url.replace("127.0.0.1", "localhost") }, test.sessionId);
+  await sleep(1000);
+  check("toolbar dark after navigation", await title(testTab), "Theme Flip: Dark");
+  await send("Page.navigate", { url }, test.sessionId);
+  await sleep(1000);
+
+  const commands = await evaluate(popup, "chrome.commands.getAll()");
+  check(
+    "shortcut is assigned",
+    commands.find((c) => c.name === "cycle-scheme")?.shortcut,
+    "Alt+Shift+L",
+  );
+
+  // Chrome's shortcut handling cannot be driven from here, so fire the event
+  // in the service worker itself.
+  const { targetInfos } = await send("Target.getTargets", {
+    filter: [{ type: "service_worker" }],
+  });
+  const { sessionId } = await send("Target.attachToTarget", {
+    targetId: targetInfos.find((t) => t.url.includes(id)).targetId,
+    flatten: true,
+  });
+  const shortcut = async () => {
+    await evaluate(
+      { sessionId },
+      `chrome.commands.onCommand.dispatch("cycle-scheme", { id: ${testTab} })`,
+    );
+    await sleep(700);
+    return [(await view())[0], await title(testTab), await pageDark()];
+  };
+  await openPopupFor(testTab);
+  await click("system");
+  check("shortcut: system to light", await shortcut(), ["light", "Theme Flip: Light", false]);
+  check("shortcut: light to dark", await shortcut(), ["dark", "Theme Flip: Dark", true]);
+  check("shortcut: dark to system", await shortcut(), ["system", "Theme Flip: System", false]);
+  await click("dark");
+  await send("Target.closeTarget", { targetId: other.targetId });
+
   // A navigation Chrome cannot debug ends the session while the popup is open.
   await send("Page.navigate", { url: "chrome://version" }, test.sessionId);
   await sleep(1500);
   const [mode, message] = await view();
   console.log(`     popup after restricted navigation: ${mode}, "${message}"`);
-  check("open popup drops the stale selection", mode !== "light", true);
+  check("open popup drops the stale selection", mode !== "dark", true);
+  check("toolbar drops the stale mode", await title(testTab), "Theme Flip");
 
   const restricted = await open("chrome://gpu");
   await openPopupFor(await tabIdFor("chrome://gpu/"));

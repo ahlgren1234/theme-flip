@@ -46,6 +46,22 @@ other debugger clients, and it says nothing about emulation.
 
 After rebuilding, press the reload icon on the extension card.
 
+## Keyboard shortcut
+
+**Alt+Shift+L** (**Option+Shift+L** on macOS) cycles the active tab through
+**System → Light → Dark → System**. Change it at
+`chrome://extensions/shortcuts`. Chrome leaves it unassigned if another
+extension already uses those keys.
+
+The toolbar icon shows the active tab's mode: a sun for Light, a moon for Dark,
+and the combined logo for System.
+
+## Icons
+
+The sources are the SVG files in `public/icons/`. The PNG files are committed, so
+building needs nothing extra. After editing an SVG, run `pnpm icons`, which
+needs `rsvg-convert` (librsvg).
+
 ## Manual testing
 
 Serve the test page:
@@ -72,6 +88,10 @@ Open <http://127.0.0.1:8000/> and open the Theme Flip popup from the toolbar.
 | 12 | After each of steps 1, 5 and 7, reopen the popup | The selected card matches the tab |
 | 13 | Use **Tab**, arrow keys and **Space** in the popup | Focus is visible; the arrows select and apply |
 | 14 | Activate each footer link | It opens in a new tab |
+| 15 | Press **Alt+Shift+L** three times | Light, Dark, System; the toolbar icon follows |
+| 16 | Apply **Dark**, switch tabs and back, then reload | Each tab shows its own icon |
+| 17 | Apply **Dark** in two tabs, then **Cancel** on the banner | Both icons return to System |
+| 18 | View the toolbar in a light and a dark browser theme | All three icons are readable |
 
 To check against the OS setting, run steps 1 to 5 with the OS in light mode and
 again in dark mode.
@@ -92,5 +112,10 @@ that an open inspector keeps the worker alive, so close it for step 3.
   another tool changed it.
 - A page that is busy or showing a dialog may leave nothing selected.
 - Arrow keys apply each card they move to, as with any radio group.
+- The shortcut reports no errors. On a restricted page it does nothing.
+- When the mode cannot be read, the toolbar shows the System logo and the title
+  drops the mode name.
+- The toolbar icon can lag while a page loads, and does not notice another tool
+  changing the emulation until the tab is switched or reloaded.
 - Cross-origin iframes that run in their own process may keep the system value.
 - Chrome only; other browsers are untested.
