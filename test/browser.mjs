@@ -1,11 +1,19 @@
-// End-to-end check of the built extension in headless Chrome, driven over the
-// DevTools protocol. Set CHROME to use a different browser binary.
+// End-to-end check of the packaged extension in headless Chrome, driven over the
+// DevTools protocol. It loads what the release ZIP holds, not dist/. Set CHROME
+// to use a different browser binary.
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { unzip, zipUrl } from "../scripts/package.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const screenshots = process.env.SCREENSHOTS; // Optional output directory.
@@ -16,12 +24,18 @@ const server = createServer((_, res) =>
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const profile = mkdtempSync(join(tmpdir(), "theme-flip-"));
+const extension = mkdtempSync(join(tmpdir(), "theme-flip-zip-"));
+for (const [name, data] of unzip(readFileSync(zipUrl()))) {
+  mkdirSync(join(extension, dirname(name)), { recursive: true });
+  writeFileSync(join(extension, name), data);
+}
 
 const chrome = spawn(
   process.env.CHROME ?? "google-chrome-stable",
   [
     "--headless=new",
     "--no-first-run",
+    "--lang=en-US", // Shortcut names are translated.
     "--remote-debugging-pipe",
     "--enable-unsafe-extension-debugging",
     `--user-data-dir=${profile}`,
@@ -86,7 +100,7 @@ function check(name, actual, expected) {
 
 try {
   const { id } = await send("Extensions.loadUnpacked", {
-    path: join(root, "dist"),
+    path: extension,
   });
   const test = await open(url);
   const popup = await open(`chrome-extension://${id}/popup.html`);
@@ -138,8 +152,19 @@ try {
   const dark = ["dark", "Emulating dark on this tab."];
   const light = ["light", "Emulating light on this tab."];
 
+  // "System" follows the machine's own setting, which may be dark.
+  const systemDark = await pageDark();
+
   await openPopupFor(testTab);
   check("initially system", await view(), system);
+  check(
+    "popup images load",
+    await evaluate(
+      popup,
+      `[...document.images].map(i => [i.getAttribute("src"), i.complete && i.naturalWidth > 0])`,
+    ),
+    [["icons/system.svg", true]],
+  );
   const initialHeight = await height();
   check("width", await evaluate(popup, "document.body.offsetWidth"), 300);
 
@@ -283,7 +308,7 @@ try {
   await click("system");
   check("shortcut: system to light", await shortcut(), ["light", "Theme Flip: Light", false]);
   check("shortcut: light to dark", await shortcut(), ["dark", "Theme Flip: Dark", true]);
-  check("shortcut: dark to system", await shortcut(), ["system", "Theme Flip: System", false]);
+  check("shortcut: dark to system", await shortcut(), ["system", "Theme Flip: System", systemDark]);
   await click("dark");
   await send("Target.closeTarget", { targetId: other.targetId });
 
@@ -311,7 +336,9 @@ try {
   chrome.kill();
   await new Promise((resolve) => chrome.once("exit", resolve));
   server.close();
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  for (const directory of [profile, extension]) {
+    rmSync(directory, { recursive: true, force: true, maxRetries: 5 });
+  }
   console.log(`failures: ${failures}`);
   process.exitCode = failures ? 1 : 0;
 }

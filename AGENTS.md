@@ -9,7 +9,8 @@ active tab through `chrome.debugger`. See README.md for build and testing.
 - `pnpm typecheck`
 - `pnpm build` (output in `dist/`)
 - `pnpm test` (unit tests)
-- `pnpm test:browser` (headless Chrome; needs Chrome installed)
+- `pnpm test:browser` (the packaged ZIP in headless Chrome; needs Chrome installed)
+- `pnpm package` (release ZIP in `release/`)
 - `pnpm icons` (regenerate PNGs after editing `public/icons/*.svg`)
 
 ## Rules

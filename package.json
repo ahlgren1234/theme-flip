@@ -1,6 +1,6 @@
 {
   "name": "theme-flip",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Switch themes. Skip DevTools.",
   "license": "MIT",
@@ -10,7 +10,8 @@
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('public','dist',{recursive:true})\" && tsc",
     "typecheck": "tsc --noEmit",
     "test": "pnpm build && node --test test/*.test.mjs",
-    "test:browser": "pnpm build && node test/browser.mjs",
+    "test:browser": "pnpm package && node test/browser.mjs",
+    "package": "pnpm build && node scripts/package.mjs",
     "icons": "sh scripts/icons.sh",
     "privacy": "node scripts/privacy.mjs"
   },

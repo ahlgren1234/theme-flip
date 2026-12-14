@@ -2,6 +2,18 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.2 - 2026-12-14
+
+### Fixed
+
+- The logo in the popup header is no longer missing in installed releases. The
+  release ZIP had left out the SVG file the popup loads.
+
+### Added
+
+- `pnpm package` builds the release ZIP reproducibly and fails if a referenced
+  file is not in it.
+
 ## 1.0.1 - 2026-12-12
 
 ### Changed

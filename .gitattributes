@@ -1,0 +1,2 @@
+# LF everywhere, so a release ZIP is byte-identical on every platform.
+* text=auto eol=lf
