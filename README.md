@@ -136,6 +136,10 @@ check the toolbar icons, whose paths are built at run time. The same build outpu
 always gives a byte-identical ZIP. Upload that file, unchanged, to the GitHub
 release and the Chrome Web Store.
 
+To build it on GitHub instead, run the **Release package** workflow from the
+Actions tab. It tests the ZIP, prints its SHA-256 and offers it as a download. It
+creates no tag or release.
+
 ### How the popup knows the active mode
 
 Nothing is stored. On open, the popup asks Chrome about the active tab:
