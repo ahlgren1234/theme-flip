@@ -1,0 +1,35 @@
+name: Release package
+
+# Run by hand. Builds and tests the release ZIP, but creates no tag or release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest # Includes google-chrome-stable.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Takes the pnpm version from "packageManager" in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm package
+      # Not "pnpm test:browser", which packages again: this tests the very file
+      # that is uploaded below.
+      - run: node test/browser.mjs
+      - name: Print the SHA-256 checksum
+        run: sha256sum release/*.zip | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: release/*.zip
+          if-no-files-found: error
+          archive: false # Download the ZIP itself, not a ZIP holding it.
