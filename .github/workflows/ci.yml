@@ -25,3 +25,5 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm test:browser
+      # The same commit should give the same ZIP on every machine.
+      - run: sha256sum release/*.zip
