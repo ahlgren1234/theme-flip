@@ -5,7 +5,10 @@ Switch themes. Skip DevTools.
 A Chrome extension for web developers that emulates the `prefers-color-scheme`
 media feature on the active tab.
 
-Current version: 1.0.1 ([changelog](CHANGELOG.md)).
+**[Add to Chrome](https://chromewebstore.google.com/detail/theme-flip/jkfkmhlfcajgkojoialajcdmdddhkoko)** — free in the
+Chrome Web Store.
+
+Current version: 1.0.2 ([changelog](CHANGELOG.md)).
 
 ## Features
 
@@ -19,9 +22,17 @@ Current version: 1.0.1 ([changelog](CHANGELOG.md)).
 
 ## Installation
 
-Theme Flip is not in the Chrome Web Store. It needs Chrome 118 or later.
+Theme Flip needs Chrome 118 or later.
 
-### From a release
+### From the Chrome Web Store (recommended)
+
+Open [Theme Flip in the Chrome Web Store](https://chromewebstore.google.com/detail/theme-flip/jkfkmhlfcajgkojoialajcdmdddhkoko)
+and click **Add to Chrome**. Chrome then updates it automatically when a new
+version is published in the store.
+
+If you loaded it manually before, remove that copy so you do not run both.
+
+### Manually, from a GitHub release
 
 No build tools are needed.
 
@@ -106,12 +117,24 @@ After rebuilding, press the reload icon on the extension card.
 
 ```sh
 pnpm test          # unit tests with a fake chrome.debugger
-pnpm test:browser  # the built extension in headless Chrome
+pnpm test:browser  # the packaged extension in headless Chrome
 ```
 
 `test:browser` runs `google-chrome-stable`; set `CHROME` to use another binary.
 Set `SCREENSHOTS` to an existing folder to save light and dark popup images.
 GitHub Actions runs all of these on pull requests and on `main`.
+
+### Packaging a release
+
+```sh
+pnpm package       # release/theme-flip-v<version>.zip
+```
+
+This builds and packs everything in `dist/`, and fails if a file referenced by
+the manifest, a page, a stylesheet or a script is not there. The unit tests also
+check the toolbar icons, whose paths are built at run time. The same build output
+always gives a byte-identical ZIP. Upload that file, unchanged, to the GitHub
+release and the Chrome Web Store.
 
 ### How the popup knows the active mode
 
